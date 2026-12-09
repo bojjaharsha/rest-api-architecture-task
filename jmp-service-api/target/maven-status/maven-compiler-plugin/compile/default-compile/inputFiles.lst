@@ -2,3 +2,4 @@
 /workspaces/rest-api-architecture-task/jmp-service-api/src/main/java/com/learning/rest/api/UserService.java
 /workspaces/rest-api-architecture-task/jmp-service-api/src/main/java/com/learning/rest/api/error/InvalidRequestException.java
 /workspaces/rest-api-architecture-task/jmp-service-api/src/main/java/com/learning/rest/api/error/ResourceNotFoundException.java
+/workspaces/rest-api-architecture-task/jmp-service-api/src/main/java/module-info.java

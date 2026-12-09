@@ -1,0 +1,84 @@
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v0/rpc \
+  -H "Content-Type: application/json" \
+  -d '{"action":"createUser","user":{"name":"Grace","surname":"Hopper","birthday":"1990-12-09"}}'
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 13:47:27 GMT
+
+{"status":"OK","data":{"id":1,"name":"Grace","surname":"Hopper","birthday":"1990-12-09"},"error":null}@bojjaharsha ➜ @bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v0/rpc \
+  -H "Content-Type: application/json" \
+  -d '{"action":"getUser","id":999}'
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 13:47:58 GMT
+
+{"status":"ERROR","data":null,"error":"User not found: 999"}@bocurl -i -X POST http://localhost:8080/api/v1/users/all
+HTTP/1.1 200  -X POST http://localhost:8080/api/v1/users/all 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 13:48:22 GMT
+
+[{"id":1,"name":"Grace","surname":"Hopper","birthday":"1990-12-09"}]@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v1/users/all
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 13:48:32 GMT
+
+[{"id":1,"name":"Grace","surname":"Hopper","birthday":"1990-12-09"}]@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v1/subscriptions/create \
+  -H "Content-Type: application/json" \
+  -d '{"userId":1}'
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 13:48:50 GMT
+
+{"id":1,"userId":1,"startDate":"2026-12-09"}@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i http://localhost:8080/api/v2/users/1
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 13:49:06 GMT
+
+{"id":1,"name":"Grace","surname":"Hopper","birthday":"1990-12-09"}@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i http://localhost:8080/api/v2/users/999
+HTTP/1.1 404 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 13:49:22 GMT
+
+{"status":404,"error":"Not Found","message":"User not found with id: 999","timestamp":"2026-12-09T13:49:22.758053608Z"}@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v3/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Linus","surname":"Torvalds","birthday":"1991-12-28"}'
+HTTP/1.1 201 
+Location: http://localhost:8080/api/v3/users/2
+Content-Type: application/hal+json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 13:49:34 GMT
+
+{"id":2,"name":"Linus","surname":"Torvalds","birthday":"1991-12-28","_links":{"self":{"href":"http://localhost:8080/api/v3/users/2"},"allUsers":{"href":"http://localhost:8080/api/v3/users"},"update":{"href":"http://localhost:8080/api/v3/users"},"delete":{"href":"http://localhost:8080/api/v3/users/2"},"subscribe":{"href":"http://localhost:8080/api/v3/subscriptions"}}}@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v3/subscriptions \
+  -H "Content-Type: application/json" \
+  -d '{"userId":2}'
+HTTP/1.1 201 
+Location: http://localhost:8080/api/v3/subscriptions/2
+Content-Type: application/hal+json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 13:49:53 GMT
+
+{"id":2,"userId":2,"startDate":"2026-12-09","_links":{"self":{"href":"http://localhost:8080/api/v3/subscriptions/2"},"user":{"href":"http://localhost:8080/api/v3/users/2"},"allSubscriptions":{"href":"http://localhost:8080/api/v3/subscriptions"},"update":{"href":"http://localhost:8080/api/v3/subscriptions"},"delete":{"href":"http://localhost:8080/api/v3/subscriptions/2"}}}@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i http://localhost:8080/api/v3/subscriptions/2
+HTTP/1.1 200 
+Content-Type: application/hal+json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 13:50:04 GMT
+
+{"id":2,"userId":2,"startDate":"2026-12-09","_links":{"self":{"href":"http://localhost:8080/api/v3/subscriptions/2"},"user":{"href":"http://localhost:8080/api/v3/users/2"},"allSubscriptions":{"href":"http://localhost:8080/api/v3/subscriptions"},"update":{"href":"http://localhost:8080/api/v3/subscriptions"},"delete":{"href":"http://localhost:8080/api/v3/subscriptions/2"}}}@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 

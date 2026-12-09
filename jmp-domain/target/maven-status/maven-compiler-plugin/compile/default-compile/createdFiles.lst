@@ -1,2 +1,3 @@
+module-info.class
 com/learning/rest/domain/Subscription.class
 com/learning/rest/domain/User.class
