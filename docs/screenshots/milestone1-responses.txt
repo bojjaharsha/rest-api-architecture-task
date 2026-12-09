@@ -1,0 +1,88 @@
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v2/users \
+  -H "Content-Type: application/json" \
+  -d '{"id":999,"name":"Ada","surname":"Lovelace","birthday":"1995-12-10"}'
+HTTP/1.1 201 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:22:59 GMT
+
+{"id":1,"name":"Ada","surname":"Lovelace","birthday":"1995-12-10"}@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v2/users curl -i -X POST http://localhost:8080/api/v2/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Alan","surname":"Turing","birthday":"1992-06-23"}'
+HTTP/1.1 201 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:23:43 GMT
+
+{"id":2,"name":"Alan","surname":"Turing","birthday":"1992-06-23"}@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i http://localhost:8080/api/v2/users
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:24:47 GMT
+
+[{"id":1,"name":"Ada","surname":"Lovelace","birthday":"1995-12-10"},{"id":2,"name":"Alan","surname":"Turing","birthday":"1992-06-23"}]@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i http://localhost:8080/api/v2/curl -i http://localhost:8080/api/v2/users/1
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:25:10 GMT
+
+{"id":1,"name":"Ada","surname":"Lovelace","birthday":"1995-12-10"}@bojjaharsha ➜ /workspaces/rest-api-architecture-ta
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i http://localhost:8080/api/v2/users/99
+HTTP/1.1 404 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:25:49 GMT
+
+{"timestamp":"2026-12-09T11:25:49.088147615Z","status":404,"error":"Not Found","message":"User not found with id: 99"
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X PUT http://localhost:8080/api/v2/users \
+  -H "Content-Type: application/json" \
+  -d '{"id":1,"name":"Augusta Ada","surname":"Lovelace","birthday":"1995-12-10"}'
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:26:28 GMT
+
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v2/subscriptions \task (main) $ curl -i -X POST http://localhost:8080/api/v2/subscriptions \
+  -H "Content-Type: application/json" \
+  -d '{"userId":1}'
+HTTP/1.1 201 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:26:53 GMT
+
+{"id":1,"userId":1,"startDate":"2026-12-09"}@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i htcurl -i http://localhost:8080/api/v2/subscriptions
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:27:23 GMT
+
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X PUT http://localhost:8080/api/v2/subscriptions \T http://localhost:8080/api/v2/subscriptions \
+  -H "Content-Type: application/json" \
+  -d '{"id":1,"userId":2}'
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:27:45 GMT
+
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X DELETE http://localhost:8080/api/v2/subscriptions/1http://localhost:8080/api/v2/subscriptions/1
+HTTP/1.1 204 
+Date: Wed, 09 Dec 2026 11:28:10 GMT
+
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X DELETE http://localhost:8080/api/v2/users/2
+HTTP/1.1 204 
+Date: Wed, 09 Dec 2026 11:28:26 GMT
+
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i http://localhost:8080/api/v2/subscriptions
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:28:39 GMT
+
+[]@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i http://localhost:8080/api/v2/users
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:28:55 GMT
+
+[{"id":1,"name":"Augusta Ada","surname":"Lovelace","birthday":"1995-12-10"}]@bojjaharsha ➜ /workspaces/rest-api-archi
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 
