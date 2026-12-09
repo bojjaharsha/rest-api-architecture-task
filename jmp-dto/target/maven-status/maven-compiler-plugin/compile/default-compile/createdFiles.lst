@@ -1,0 +1,4 @@
+com/learning/rest/dto/UserRequestDto.class
+com/learning/rest/dto/SubscriptionRequestDto.class
+com/learning/rest/dto/UserResponseDto.class
+com/learning/rest/dto/SubscriptionResponseDto.class

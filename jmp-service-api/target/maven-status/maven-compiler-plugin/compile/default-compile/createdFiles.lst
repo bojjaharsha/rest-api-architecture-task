@@ -1,0 +1,4 @@
+com/learning/rest/api/error/InvalidRequestException.class
+com/learning/rest/api/SubscriptionService.class
+com/learning/rest/api/error/ResourceNotFoundException.class
+com/learning/rest/api/UserService.class
