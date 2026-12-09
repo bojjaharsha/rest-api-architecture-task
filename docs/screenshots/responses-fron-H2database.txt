@@ -1,0 +1,19 @@
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v2/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ada","surname":"Lovelace","birthday":"1995-12-10"}'
+HTTP/1.1 201 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 11:59:43 GMT
+
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ curl -i -X POST http://localhost:8080/api/v2/subscriptions \in) $ curl -i -X POST http://localhost:8080/api/v2/subscriptions \
+  -H "Content-Type: application/json" \
+  -d '{"userId":1}'
+
+  
+HTTP/1.1 201 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 09 Dec 2026 12:00:01 GMT
+
+@bojjaharsha ➜ /workspaces/rest-api-architecture-task (main) $ 

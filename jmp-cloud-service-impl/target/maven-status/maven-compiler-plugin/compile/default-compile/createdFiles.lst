@@ -1,2 +1,4 @@
 com/learning/rest/impl/SubscriptionServiceImpl.class
 com/learning/rest/impl/UserServiceImpl.class
+com/learning/rest/impl/repo/SubscriptionRepository.class
+com/learning/rest/impl/repo/UserRepository.class

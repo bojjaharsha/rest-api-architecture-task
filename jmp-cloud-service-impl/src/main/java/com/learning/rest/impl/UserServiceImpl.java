@@ -4,55 +4,62 @@ import com.learning.rest.api.UserService;
 import com.learning.rest.api.error.InvalidRequestException;
 import com.learning.rest.api.error.ResourceNotFoundException;
 import com.learning.rest.domain.User;
-import java.util.Comparator;
+import com.learning.rest.impl.repo.SubscriptionRepository;
+import com.learning.rest.impl.repo.UserRepository;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional(readOnly = true)
 public class UserServiceImpl implements UserService {
 
-    private final Map<Long, User> storage = new ConcurrentHashMap<>();
-    private final AtomicLong idSequence = new AtomicLong(1L);
+    private final UserRepository userRepository;
+    private final SubscriptionRepository subscriptionRepository;
 
-    @Override
-    public User createUser(User user) {
-        long generatedId = idSequence.getAndIncrement();
-        User saved = new User(generatedId, user.getName(), user.getSurname(), user.getBirthday());
-        storage.put(generatedId, saved);
-        return saved;
+    public UserServiceImpl(UserRepository userRepository, SubscriptionRepository subscriptionRepository) {
+        this.userRepository = userRepository;
+        this.subscriptionRepository = subscriptionRepository;
     }
 
     @Override
+    @Transactional
+    public User createUser(User user) {
+        user.setId(null); // guarantee SQL INSERT
+        return userRepository.save(user);
+    }
+
+    @Override
+    @Transactional
     public User updateUser(User user) {
         Long id = Optional.ofNullable(user.getId())
                 .orElseThrow(() -> new InvalidRequestException("User id is required for update"));
-        if (!storage.containsKey(id)) {
-            throw new ResourceNotFoundException("User not found with id: " + id);
-        }
-        User updated = new User(id, user.getName(), user.getSurname(), user.getBirthday());
-        storage.put(id, updated);
-        return updated;
+        User existing = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+        existing.setName(user.getName());
+        existing.setSurname(user.getSurname());
+        existing.setBirthday(user.getBirthday());
+        return userRepository.save(existing);
     }
 
     @Override
+    @Transactional
     public void deleteUser(Long id) {
-        Optional.ofNullable(storage.remove(id))
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
+        if (!userRepository.existsById(id)) {
+            throw new ResourceNotFoundException("User not found with id: " + id);
+        }
+        subscriptionRepository.deleteByUserId(id);
+        userRepository.deleteById(id);
     }
 
     @Override
     public Optional<User> getUser(Long id) {
-        return Optional.ofNullable(storage.get(id));
+        return userRepository.findById(id);
     }
 
     @Override
     public List<User> getAllUsers() {
-        return storage.values().stream()
-                .sorted(Comparator.comparing(User::getId))
-                .toList();
+        return userRepository.findAll();
     }
 }
