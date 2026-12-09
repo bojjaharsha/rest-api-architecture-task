@@ -1,0 +1,3 @@
+https://<your-codespace>-8080.app.github.dev/swagger-ui/index.html
+
+(blocking uploading/pasting screenshots in this folder from chromebook)
